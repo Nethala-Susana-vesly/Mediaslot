@@ -12,7 +12,7 @@ const Confirmation = () => {
   useEffect(() => {
     const fetchAppointment = async () => {
       try {
-        const response = await fetch(`http://localhost:4000/api/appointments/${appointmentId}`);
+        const response = await fetch(`${import.meta.env.VITE_API_BASE || 'http://localhost:4000'}/api/appointments/${appointmentId}`);
         if (!response.ok) throw new Error('Failed to fetch appointment');
         const data = await response.json();
         setAppointment(data);

@@ -10,7 +10,7 @@ const AppointmentsList = () => {
   useEffect(() => {
     const fetchAppointments = async () => {
       try {
-        const response = await fetch('http://localhost:4000/api/appointments');
+        const response = await fetch(`${import.meta.env.VITE_API_BASE || 'http://localhost:4000'}/api/appointments`);
         if (!response.ok) throw new Error('Failed to fetch appointments');
         const data = await response.json();
         setAppointments(data.sort((a: any, b: any) => new Date(b.bookingDate).getTime() - new Date(a.bookingDate).getTime()));
@@ -27,7 +27,7 @@ const AppointmentsList = () => {
   const deleteAppointment = async (id: string) => {
     if (window.confirm('Are you sure you want to cancel this appointment?')) {
       try {
-        const response = await fetch(`http://localhost:4000/api/appointments/${id}`, {
+        const response = await fetch(`${import.meta.env.VITE_API_BASE || 'http://localhost:4000'}/api/appointments/${id}`, {
           method: 'DELETE'
         });
         if (!response.ok) throw new Error('Failed to delete appointment');

@@ -19,7 +19,7 @@ const ReceptionistDashboard = () => {
 
     const fetchAppointments = async () => {
       try {
-        const response = await fetch('http://localhost:4000/api/appointments');
+        const response = await fetch(`${import.meta.env.VITE_API_BASE || 'http://localhost:4000'}/api/appointments`);
         if (!response.ok) throw new Error('Failed to fetch appointments');
         const data = await response.json();
         setAppointments(data);
